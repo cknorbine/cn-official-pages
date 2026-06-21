@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>说球帝 · 赛场内外，尽在掌中</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', sans-serif;
+            background-color: #faf9f7;
+            color: #1e1e1e;
+            line-height: 1.8;
+            letter-spacing: 0.01em;
+            padding: 2.5rem 1.2rem;
+        }
+
+        .page {
+            max-width: 720px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 6px 28px rgba(0, 0, 0, 0.04);
+            padding: 2.8rem 2.2rem 3.2rem;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 1.2rem 0.8rem;
+            }
+            .page {
+                padding: 2rem 1.4rem 2.4rem;
+                border-radius: 20px;
+            }
+        }
+
+        /* hero 横幅 */
+        .hero {
+            background: #f2f0eb;
+            padding: 2.6rem 1.8rem;
+            border-radius: 20px;
+            margin-bottom: 2.8rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            color: #2b2b2b;
+            line-height: 1.2;
+            margin-bottom: 0.8rem;
+        }
+
+        .hero .sub {
+            font-size: 1.1rem;
+            color: #5e5e5e;
+            font-weight: 380;
+            max-width: 440px;
+            margin: 0 auto;
+        }
+
+        .hero .badge {
+            display: inline-block;
+            background: #d9d4cb;
+            color: #2b2b2b;
+            font-size: 0.75rem;
+            font-weight: 500;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            margin-top: 1.2rem;
+            letter-spacing: 0.04em;
+        }
+
+        /* 标题 */
+        h2 {
+            font-size: 1.35rem;
+            font-weight: 500;
+            margin: 2.4rem 0 1rem 0;
+            padding-bottom: 0.4rem;
+            border-bottom: 2px solid #eeeae4;
+            letter-spacing: -0.01em;
+            color: #1f1f1f;
+        }
+
+        h3 {
+            font-size: 1.1rem;
+            font-weight: 480;
+            margin: 1.8rem 0 0.6rem;
+            color: #2c2c2c;
+        }
+
+        p {
+            margin-bottom: 1.2rem;
+            color: #333;
+        }
+
+        a {
+            color: #2b5d5d;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border 0.15s, color 0.15s;
+            font-weight: 440;
+        }
+
+        a:hover {
+            border-bottom: 1px solid #2b5d5d;
+            color: #1f4a4a;
+        }
+
+        .intro-card {
+            background: #f8f6f3;
+            padding: 1.6rem 1.8rem;
+            border-radius: 20px;
+            margin: 1.6rem 0;
+            border: 1px solid #ece8e1;
+        }
+
+        .intro-card p {
+            margin-bottom: 0.6rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+            margin: 1.8rem 0 1rem;
+        }
+
+        @media (max-width: 520px) {
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .feature-item {
+            background: #f5f2ed;
+            padding: 1.2rem 1.3rem;
+            border-radius: 18px;
+            transition: background 0.15s;
+        }
+
+        .feature-item h4 {
+            font-weight: 500;
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .feature-item p {
+            font-size: 0.95rem;
+            color: #444;
+            margin-bottom: 0;
+        }
+
+        .faq-mini {
+            background: #faf8f5;
+            border-left: 4px solid #cbc5bb;
+            padding: 1.2rem 1.6rem;
+            border-radius: 0 12px 12px 0;
+            margin: 2rem 0 1.8rem;
+        }
+
+        .faq-mini q {
+            font-style: normal;
+        }
+
+        .faq-mini dt {
+            font-weight: 500;
+            margin-top: 0.8rem;
+            color: #2b2b2b;
+        }
+
+        .faq-mini dd {
+            margin: 0.2rem 0 0.4rem 0.8rem;
+            color: #444;
+            font-size: 0.95rem;
+        }
+
+        .site-footer {
+            margin-top: 3rem;
+            padding-top: 1.6rem;
+            border-top: 1px solid #e6e1d9;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #6a6a6a;
+        }
+
+        .site-footer .sentence-link {
+            background: #f3f0ea;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            display: inline-block;
+            margin: 0.4rem 0 0.2rem;
+            font-size: 0.95rem;
+            transition: background 0.2s;
+        }
+
+        .site-footer .sentence-link:hover {
+            background: #e4ded4;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #eeeae4;
+            margin: 2rem 0 1.4rem;
+        }
+
+        .footnote {
+            font-size: 0.85rem;
+            color: #7a7a7a;
+            text-align: center;
+            margin-top: 1.6rem;
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- hero 横幅 -->
+    <div class="hero">
+        <h1>说球帝</h1>
+        <div class="sub">从联赛数据到青训观察，一本随身翻阅的赛事笔记</div>
+        <div class="badge">⚽ 信息 · 对照 · 延伸</div>
+    </div>
+
+    <!-- 背景 / 说明 -->
+    <h2>· 一处安静的赛事信息角落</h2>
+    <p>日常关注足球与篮球，常常需要快速比对赛程、阵容或近期战绩。在移动端翻阅各类内容时，一个结构清晰、没有冗余推送的信息源变得格外重要。<br>
+    <a href="https://cn-official-shuoqiudi.com">说球帝</a>正是基于这样的想法搭建——不追求即时的情绪渲染，而侧重提供平实的赛事摘要、历史对照与基础统计数据，让每一位使用者能依照自己的节奏查阅。</p>
+
+    <!-- 三段自然介绍：日常查询、对照、延伸阅读 -->
+    <div class="intro-card">
+        <h3 style="margin-top:0;">日常查询 · 快速定位</h3>
+        <p>无论是周末赛前查看预计首发，还是午后想知道某支球队近五场的得失球分布，简洁的列表与清晰的分类能节省许多反复搜索的时间。页面布局围绕高频信息进行组织，重点字段一目了然。</p>
+    </div>
+
+    <div class="intro-card">
+        <h3 style="margin-top:0;">对照阅读 · 横向比较</h3>
+        <p>两场比赛、两名球员、两个赛季——平行比较往往能带来更立体的理解。在<a href="https://cn-official-shuoqiudi.com">说球帝</a>中，常用对照模块被放在较浅的层级，方便同时查看多项数据，而不用频繁切换视图。</p>
+    </div>
+
+    <div class="intro-card">
+        <h3 style="margin-top:0;">延伸阅读 · 背景补充</h3>
+        <p>比分之外，战术演变、青训动态与裁判规则调整同样影响着观赛体验。专题页面不定期整理深度内容，从联赛结构到年轻球员成长轨迹，为日常观赛补充更完整的上下文。</p>
+    </div>
+
+    <!-- 特点 / 场景用网格 -->
+    <h2>· 典型使用场景</h2>
+    <div class="feature-grid">
+        <div class="feature-item">
+            <h4>📆 赛前准备</h4>
+            <p>提前浏览对阵双方近况、伤病名单与历史交锋，形成自己的观赛预期。</p>
+        </div>
+        <div class="feature-item">
+            <h4>📊 赛后复盘</h4>
+            <p>结合射门、控球、跑动距离等基础统计，回顾比赛关键节点。</p>
+        </div>
+        <div class="feature-item">
+            <h4>📋 联赛纵览</h4>
+            <p>积分榜、射手榜与助攻榜并行呈现，方便横向观察赛季走势。</p>
+        </div>
+        <div class="feature-item">
+            <h4>📎 专题收藏</h4>
+            <p>将感兴趣的球队或赛事加入关注，聚合显示相关赛程与新闻摘要。</p>
+        </div>
+    </div>
+
+    <!-- FAQ 摘要（非硬广语气） -->
+    <h2>· 常见问题简述</h2>
+    <dl class="faq-mini">
+        <dt>内容更新频率如何？</dt>
+        <dd>主要联赛的赛程、比分与数据通常在比赛结束后数小时内更新；深度专题则按周或按月产出。</dd>
+        <dt>是否包含所有联赛？</dt>
+        <dd>覆盖主流欧洲联赛及国内顶级赛事，二级联赛与杯赛逐步扩充中。</dd>
+        <dt>移动端浏览体验怎样？</dt>
+        <dd>页面采用响应式设计，窄屏下依然保持清晰的信息层级，无需频繁缩放。</dd>
+        <dt>有互动或社区功能吗？</dt>
+        <dd>当前版本专注于信息呈现与个人化收藏，暂未开放评论区或论坛。未来可能增加轻量的笔记功能。</dd>
+    </dl>
+
+    <!-- 页尾访问提示 -->
+    <div class="site-footer">
+        <p style="margin-bottom:0.4rem;">— 如果你也需要一个安静、有条理的赛事信息空间 —</p>
+        <div class="sentence-link">
+            试试用 <a href="https://cn-official-shuoqiudi.com">说球帝</a> 作为你的观赛搭档
+        </div>
+        <div style="margin-top:1rem; font-size:0.85rem; opacity:0.7;">
+            查询 · 对照 · 延伸 · 无信息过载
+        </div>
+    </div>
+
+    <hr>
+    <div class="footnote">
+        · 页面内容均基于公开赛事信息整理 · 保持克制 · 保持清晰 ·
+    </div>
+
+</div>
+</body>
+</html>
